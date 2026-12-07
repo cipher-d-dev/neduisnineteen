@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Negrocious Nedu · Episode 19</title>
+  <meta name="description" content="A cinematic documentary nobody asked for. Happy 19th, Nedu." />
+  <meta name="theme-color" content="#07060a" />
+  <meta property="og:title" content="Negrocious Nedu · Episode 19" />
+  <meta property="og:description" content="dyk Nedu also spells nudes" />
+  <meta property="og:image" content="assets/photos/df-selfie.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff6a2b' d='M12 1.2L13.7 4.7L15.6 3.9L14.8 8.6L17.5 5.7L18.2 7.5L21.3 6.9L20.2 10.1L21.6 10.9L17.1 14.7L17.7 16.4L12.7 15.5L12.9 22H11.1L11.3 15.5L6.3 16.4L6.9 14.7L2.4 10.9L3.8 10.1L2.7 6.9L5.8 7.5L6.5 5.7L9.2 8.6L8.4 3.9L10.3 4.7Z'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body class="is-loading">
+
+  <!-- ============ ICON SPRITE ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-maple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.2L13.7 4.7L15.6 3.9L14.8 8.6L17.5 5.7L18.2 7.5L21.3 6.9L20.2 10.1L21.6 10.9L17.1 14.7L17.7 16.4L12.7 15.5L12.9 22H11.1L11.3 15.5L6.3 16.4L6.9 14.7L2.4 10.9L3.8 10.1L2.7 6.9L5.8 7.5L6.5 5.7L9.2 8.6L8.4 3.9L10.3 4.7Z"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+    <symbol id="i-banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></symbol>
+    <symbol id="i-laugh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M18 13a6 6 0 0 1-6 5 6 6 0 0 1-6-5h12Z"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+    <symbol id="i-soda" viewBox="0 0 24 24"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"/><path d="M5 8h14"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/><path d="m12 8 1-6h2"/></symbol>
+  </svg>
+
+  <!-- ============ LOADER ============ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-leaf"><svg class="i"><use href="#i-maple"/></svg></div>
+      <p class="loader-line" id="loader-text">loading nedu's ego…</p>
+      <div class="loader-bar"><span id="loader-fill"></span></div>
+      <p class="loader-pct mono" id="loader-pct">0%</p>
+      <div class="loader-actions" id="loader-actions">
+        <button class="btn btn-primary" id="enter-sound">Enter <span class="mono">(sound on <svg class="i"><use href="#i-volume"/></svg>)</span></button>
+        <button class="btn btn-ghost" id="enter-mute">enter in silence</button>
+      </div>
+      <p class="loader-tip mono">best with headphones · scroll slowly · it's cinematic</p>
+    </div>
+  </div>
+
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="letterbox top" aria-hidden="true"></div>
+  <div class="letterbox bottom" aria-hidden="true"></div>
+
+  <!-- HUD -->
+  <div class="hud">
+    <div class="hud-ch mono"><span class="rec"></span><span id="hud-text">CH 00 · PROLOGUE</span></div>
+    <div class="hud-progress"><span id="hud-bar"></span></div>
+  </div>
+  <button id="music-btn" class="music-btn" aria-label="Toggle music" hidden>
+    <span></span><span></span><span></span><span></span>
+  </button>
+  <audio id="bgm" src="assets/music/sasageyo.mp3" loop preload="auto"></audio>
+
+  <main id="story">
+
+    <!-- ============ HERO ============ -->
+    <section class="sec hero" data-hud="CH 00 · PROLOGUE" data-photos="df-selfie,feast,glow,laptop,campus1,campus2,ncair,df-frame1,df-frame2,df-rainbow,df-brace,df-smirk,df-squint,df-glass,df-building,df-golden" data-mode="ring">
+      <div class="hero-inner">
+        <p class="kicker mono" data-hero>A FAVOUR PRODUCTION · ZERO BUDGET · ALL VIOLENCE</p>
+        <h1 class="hero-title">
+          <span class="line"><span class="word" data-split>NEGROCIOUS</span></span>
+          <span class="line"><span class="word accent" data-split>NEDU</span><span class="leaf-mark" data-hero><svg class="i"><use href="#i-maple"/></svg></span></span>
+        </h1>
+        <div class="anagram" data-hero>
+          <span class="mono dyk">dyk</span>
+          <span class="ana-word" id="anagram" aria-label="Nedu also spells nudes">
+            <span class="ana-l" data-i="0">N</span><span class="ana-l" data-i="1">E</span><span class="ana-l" data-i="2">D</span><span class="ana-l" data-i="3">U</span><span class="ana-l ana-s" data-i="4">S</span>
+          </span>
+          <span class="serif ana-tail">Nedu also spells <em>nudes</em>.</span>
+        </div>
+        <p class="hero-date mono" data-hero>07 · 12 · 2026 — EPISODE 19</p>
+      </div>
+      <div class="scroll-cue mono" data-hero>scroll, fucktard <span>↓</span></div>
+    </section>
+
+    <!-- ============ COLD OPEN ============ -->
+    <section class="sec coldopen sticky-sec" style="--h:220vh" data-hud="CH 00 · COLD OPEN">
+      <div class="sticky center">
+        <p class="cine serif" data-r>Nineteen years ago, on this exact day,</p>
+        <p class="cine serif" data-r>the universe made a decision it can't take back.</p>
+        <p class="cine big display" data-r>It was <span class="accent">lightskin.</span></p>
+      </div>
+    </section>
+
+    <!-- ============ CH I — ORIGIN ============ -->
+    <section class="sec chapter sticky-sec" style="--h:260vh" data-hud="CH 01 · THE ORIGIN" data-photos="feast" data-side="right">
+      <div class="sticky text-left">
+        <div class="copy">
+          <p class="ch-label mono" data-r>Chapter I — The Origin</p>
+          <h2 class="ch-title display" data-r>JUPEB.<br/>Rice &amp; fish.<br/><span class="accent">No sharing.</span></h2>
+          <p class="body" data-r>The first time I saw this nigga, he was feasting on a <strong>big pack of rice and fish</strong>. Alone. Selfishly. Didn't offer a single grain to anybody.</p>
+          <p class="body" data-r>A villain origin story, honestly.</p>
+          <p class="aside serif" data-r>Exhibit A → still eating. Some things never change.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CH II — THE GLOW ============ -->
+    <section class="sec chapter sticky-sec" style="--h:280vh" data-hud="CH 02 · THE GLOW" data-photos="glow" data-side="left">
+      <div class="sticky text-right">
+        <div class="copy">
+          <p class="ch-label mono" data-r>Chapter II — The Glow</p>
+          <h2 class="ch-title display" data-r>He shone in the <span class="accent">freakin' darkness.</span></h2>
+          <p class="body" data-r>Not metaphorically. Literally. Lights off, everyone gone, and there's Nedu, glowing like a phone screen at 3AM.</p>
+          <p class="body" data-r>Blud genuinely thinks he's white because of his complexion.</p>
+          <div class="spec mono" data-r>
+            <div><span>SUBJECT</span><b>Nedu <svg class="i accent"><use href="#i-maple"/></svg></b></div>
+            <div><span>COMPLEXION</span><b>lightskin</b></div>
+            <div><span>SELF-PERCEPTION</span><b>Caucasian</b></div>
+            <div><span>ACTUAL STATUS</span><b class="accent">still a shitty nigga</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CH III — CAMPUS ============ -->
+    <section class="sec chapter campus sticky-sec" style="--h:520vh" data-hud="CH 03 · UNILAG, COMSCI" data-photos="laptop,campus1,campus2" data-side="right">
+      <div class="sticky text-left">
+        <div class="copy">
+          <p class="ch-label mono" data-r>Chapter III — The Campus Arc</p>
+          <h2 class="ch-title display small" data-r>Two CS students.<br/><span class="accent">One braincell.</span></h2>
+          <div class="chat" data-r>
+            <div class="chat-head mono"><span class="dot"></span><svg class="i accent"><use href="#i-maple"/></svg>Nedu <small>online (rare)</small></div>
+            <div class="chat-window">
+              <div class="chat-list" id="chat-list">
+                <div class="b them" data-b><i>6/29</i>Guy are you on campus?</div>
+                <div class="note serif" data-b>the very first text. it's been "wya" ever since. (36 times.)</div>
+                <div class="b me" data-b><i>6/30</i>Let's agree to stop slying each other 🙂‍↔️</div>
+                <div class="b them" data-b>Agreed 😭😭🙏</div>
+                <div class="note serif" data-b>narrator: they did not stop.</div>
+                <div class="b me" data-b><i>7/1</i>Bro we haven't gone on our date and you still owe me a soda, thought I'd forget huh?</div>
+                <div class="b them" data-b>Stfu nigga 😂😭</div>
+                <div class="b me" data-b><i>7/9</i>Nigga where tf is my soda</div>
+                <div class="b me" data-b><i>7/10</i>oh and nigga, where tf is m soda</div>
+                <div class="b me" data-b><i>7/11</i>Nigga where tf is my soda</div>
+                <div class="note serif" data-b>the soda never came.</div>
+                <div class="b them" data-b><i>7/1</i>Gimme 45 minutes</div>
+                <div class="b me" data-b>Omo, make it 20</div>
+                <div class="b them" data-b>35 🙏</div>
+                <div class="note serif" data-b>certified Nigerian time negotiations.</div>
+                <div class="b me" data-b>Bro's dodging all the green lights</div>
+                <div class="note serif" data-b>a certain someone is always "close by". no names. we're not snitches. <svg class="i"><use href="#i-eyeoff"/></svg></div>
+                <div class="b me" data-b><i>12/3</i>Fucktard 😂</div>
+                <div class="b them" data-b>Retarded fucktard 😂</div>
+                <div class="note serif" data-b>this is how we say "I appreciate you".</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CH IV — DEVFEST ============ -->
+    <section class="sec chapter devfest sticky-sec" style="--h:640vh" data-hud="CH 04 · DEVFEST LAGOS '26" data-photos="df-selfie,df-frame1,df-frame2,df-rainbow,df-brace,df-smirk,df-squint,df-glass,df-building,df-golden" data-mode="tunnel">
+      <div class="sticky center">
+        <div class="df-title" data-df-title>
+          <p class="ch-label mono">Chapter IV — 14.11.2026</p>
+          <h2 class="display df-big">
+            <span class="g-b">D</span><span class="g-r">E</span><span class="g-y">V</span><span class="g-g">F</span><span class="g-b">E</span><span class="g-r">S</span><span class="g-y">T</span>
+          </h2>
+          <p class="serif df-sub">one shirt. ten photos. a whole photoshoot.</p>
+        </div>
+        <div class="subtitles">
+          <p class="sub" data-sub>Nov 14. Nedu wakes up and chooses violence: <em>the alphabet shirt.</em></p>
+          <p class="sub" data-sub>Posing like Google is sponsoring him personally.</p>
+          <p class="sub" data-sub>Bro framed himself. Literally.</p>
+          <p class="sub" data-sub>Leaning on a whole rainbow like he paid for it.</p>
+          <p class="sub" data-sub>The "I know I look good" smirk. Unbearable.</p>
+          <p class="sub" data-sub>Golden hour hit and he thought he was in a music video.</p>
+          <p class="sub" data-sub>Ten photos. Same shirt. Same face. Iconic, honestly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CH V — 3AM ============ -->
+    <section class="sec chapter sticky-sec" style="--h:300vh" data-hud="CH 05 · 3AM BETA TESTER" data-photos="ncair" data-side="left">
+      <div class="sticky text-right">
+        <div class="copy">
+          <p class="ch-label mono" data-r>Chapter V — The Tech Bro Arc</p>
+          <h2 class="ch-title display small" data-r>Conferences by day.<br/><span class="accent">Testing my broken game at 3AM</span> by night.</h2>
+          <div class="term mono" data-r>
+            <p><span class="t-dim">[12/4 03:48]</span> me: is the game hanging at level 7?</p>
+            <p><span class="t-dim">[12/4 03:51]</span> nedu: <span class="t-acc">Still lag</span></p>
+            <p><span class="t-dim">[12/4 20:54]</span> nedu: <span class="t-acc">#low end device 😪</span></p>
+            <p><span class="t-dim">[12/3 21:39]</span> nedu: Just re cleared 1 to 10 again sef</p>
+            <p class="t-cursor">_</p>
+          </div>
+          <p class="aside serif" data-r>Nobody asked him to. He did it anyway. (Don't tell him I noticed.)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="sec stats sticky-sec" style="--h:240vh" data-hud="CH 06 · THE RECEIPTS">
+      <div class="sticky center">
+        <div class="stats-wrap">
+          <p class="ch-label mono" data-r>Chapter VI — The Receipts</p>
+          <h2 class="ch-title display small" data-r>Since June 29, the numbers <span class="accent">don't lie.</span></h2>
+          <div class="grid">
+            <div class="stat" data-r><b data-count="10075">0</b><span>messages. that's a whole relationship.</span></div>
+            <div class="stat" data-r><b data-count="2479">0</b><span>stickers. unemployed behaviour.</span></div>
+            <div class="stat" data-r><b data-count="1281">0</b><span><svg class="i"><use href="#i-laugh"/></svg> sent. we're not that funny.</span></div>
+            <div class="stat" data-r><b data-count="404">0</b><span>texts between 1–5AM. sleep is for the weak.</span></div>
+            <div class="stat" data-r><b data-count="274">0</b><span>voice notes. podcast when?</span></div>
+            <div class="stat" data-r><b data-count="22">0</b><span>"fucktard"s, exchanged with love.</span></div>
+          </div>
+          <div class="debt" data-r>
+            <p class="mono debt-label"><svg class="i"><use href="#i-alert"/></svg> OUTSTANDING SODA DEBT · owed since 01/07/2026 · 5% daily interest</p>
+            <p class="debt-num display">₦<span id="debt">0</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATEMENT ============ -->
+    <section class="sec statement sticky-sec" style="--h:300vh" data-hud="CH 07 · OFFICIAL STATEMENT">
+      <div class="sticky center">
+        <div class="memo-wrap">
+        <div class="memo" data-r>
+          <div class="memo-head mono">
+            <span>OFFICIAL STATEMENT</span>
+            <span class="stamp">NOT MUSHY · NOT GAY · FAHHH</span>
+          </div>
+          <p class="mono memo-re">RE: Nedu turning nineteen (19)</p>
+          <p class="memo-p" data-scramble>Five months of "wya", missing sodas and 3AM nonsense later, management has reached the following conclusions:</p>
+          <ol class="memo-list">
+            <li data-r data-scramble>You're a shitty nigga.</li>
+            <li data-r data-scramble>But you show up. Eventually. ("35 minutes 🙏")</li>
+            <li data-r data-scramble>You'll test my broken build at 3AM and not even ask why.</li>
+            <li data-r data-scramble>You stopped slying me. Mostly. Kinda. Not really.</li>
+            <li data-r data-scramble>Campus would be mid without you. That's it. That's the statement. Don't make it weird.</li>
+          </ol>
+          <p class="memo-foot mono" data-r>This statement will self-destruct in 3… 2… <span id="sd">1</span></p>
+        </div>
+        <div class="tsundere" data-r aria-hidden="true">
+          <span class="tape"></span>
+          <div class="tenor-gif-embed" data-postid="12670642843904041854" data-share-method="host" data-aspect-ratio="0.738956" data-width="100%"><a href="https://tenor.com/view/natsuki-tsundere-tsundere-anime-ddlc-natsuki-ddlc-gif-12670642843904041854">Natsuki Tsundere GIF</a>from <a href="https://tenor.com/search/natsuki-gifs">Natsuki GIFs</a></div>
+          <p class="tsundere-cap serif">it's not like I like you or anything… b-baka.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEMANDS ============ -->
+    <section class="sec demands-sec sticky-sec" style="--h:220vh" data-hud="CH 08 · SASAGEYO">
+      <div class="sticky center">
+        <div class="demands" id="demands">
+          <p class="kicker mono" data-r>SHINZOU WO SASAGEYO!</p>
+          <h2 class="display sasa" data-r>Dedicate your heart.<br/><span class="accent">And your wallet.</span></h2>
+          <ul class="obligations">
+            <li data-r><span class="box"></span><div><b>Press me my ₦5,000.</b> No more stories. No more "later".</div></li>
+            <li data-r><span class="box"></span><div><b>The date you promised.</b> "Don't forget our date on Dec 7." That's <em>today</em>, nigga.</div></li>
+            <li data-r><span class="box"></span><div><b>The soda.</b> July 1st. I haven't forgotten. I will <em>never</em> forget.</div></li>
+          </ul>
+          <div class="demand-actions" data-r>
+            <button class="btn btn-primary runaway" id="pay-btn"><svg class="i"><use href="#i-banknote"/></svg> Send ₦5,000 now</button>
+            <button class="btn btn-ghost" id="date-btn"><svg class="i"><use href="#i-utensils"/></svg> Accept the date</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINALE ============ -->
+    <section class="sec finale sticky-sec" style="--h:200vh" data-hud="CH 19 · HAPPY BIRTHDAY" data-photos="df-golden,campus2,df-rainbow,feast,df-selfie,glow,df-frame2,laptop,df-smirk,campus1,ncair,df-glass" data-mode="ring">
+      <div class="sticky center">
+        <div class="finale-inner">
+          <p class="kicker mono" data-r>7 DECEMBER 2026</p>
+          <h2 class="display hbd" data-r>
+            <span>HAPPY</span>
+            <span class="nineteen accent">19<sup>TH</sup></span>
+            <span>BIRTHDAY</span>
+          </h2>
+          <p class="hbd-name serif" data-r>Negrocious Nedu <svg class="i accent"><use href="#i-maple"/></svg></p>
+
+          <div class="cake" data-r>
+            <!-- the 3D cake is rendered into this box by WebGL; the CSS cake inside is the no-WebGL fallback -->
+            <div class="cake-stage" id="cake-stage">
+              <button class="candle" id="candle" aria-label="Blow out the candle">
+                <span class="flame"></span><span class="smoke"></span>
+              </button>
+              <div class="cake-body"><span class="mono">19</span></div>
+            </div>
+            <p class="cake-hint mono" id="cake-hint">tap the cake · make a wish</p>
+            <button class="mic-btn mono" id="mic-btn" hidden><svg class="i"><use href="#i-mic"/></svg> or blow on it for real</button>
+          </div>
+
+          <p class="signoff serif" data-r>Another year to collect epon. Love you, but in a straight way.<br/>— Favour, <em>your favourite fucktard</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ END CREDITS ============ -->
+    <section class="sec credits sticky-sec" style="--h:460vh" data-hud="END CREDITS">
+      <div class="sticky center credits-sticky">
+        <div class="credits-roll" id="credits-roll">
+          <p class="cr-title display">Negrocious Nedu</p>
+          <p class="cr-ep mono">EPISODE 19 · "THE ONE WHERE HE STILL OWES ME"</p>
+
+          <dl class="cr-list">
+            <div><dt>Directed by</dt><dd>Favour</dd></div>
+            <div><dt>Written by</dt><dd>Favour, at 3AM</dd></div>
+          </dl>
+          <p class="cr-head mono">STARRING</p>
+          <dl class="cr-list">
+            <div><dt>Nedu</dt><dd>as Himself</dd></div>
+            <div><dt>His Complexion</dt><dd>as "A White Man"</dd></div>
+            <div><dt>A Big Pack of Rice &amp; Fish</dt><dd>as Itself</dd></div>
+            <div><dt>The Alphabet Shirt</dt><dd>as The Alphabet Shirt</dd></div>
+            <div><dt>A Certain Someone</dt><dd>name withheld <svg class="i"><use href="#i-eyeoff"/></svg></dd></div>
+          </dl>
+          <p class="cr-head mono">CREW</p>
+          <dl class="cr-list">
+            <div><dt>Catering</dt><dd>Not Nedu (he doesn't share)</dd></div>
+            <div><dt>Punctuality Consultant</dt><dd>"35 minutes 🙏"</dd></div>
+            <div><dt>QA on Low-End Devices</dt><dd>Nedu</dd></div>
+            <div><dt>Sticker Department</dt><dd>2,479 stickers</dd></div>
+            <div><dt>Slying Coordinator</dt><dd>Both of us, honestly</dd></div>
+            <div><dt>Soda</dt><dd class="accent">Still missing</dd></div>
+          </dl>
+          <p class="cr-head mono">MUSIC</p>
+          <dl class="cr-list">
+            <div><dt>"Shinzou wo Sasageyo"</dt><dd>Wood Pedroso cover</dd></div>
+          </dl>
+          <p class="cr-head mono">FILMED ON LOCATION</p>
+          <dl class="cr-list">
+            <div><dt>UNILAG</dt><dd>Lab 204 · LT026 · the stairs at Science</dd></div>
+            <div><dt>DevFest Lagos</dt><dd>14.11.2026</dd></div>
+          </dl>
+          <dl class="cr-list">
+            <div><dt>Budget</dt><dd>₦0 <span class="accent">(₦5,000 pending)</span></dd></div>
+          </dl>
+
+          <p class="cr-disclaimer serif">No niggas were harmed in the making of this film.<br/>Several were slied.</p>
+
+          <div class="cr-end">
+            <p class="cr-see serif">See you next episode.</p>
+            <p class="cr-next display">Episode 20</p>
+            <p class="mono cr-date">07 · 12 · 2027</p>
+            <button class="btn btn-ghost replay" id="replay-btn"><svg class="i"><use href="#i-replay"/></svg> watch it again</button>
+          </div>
+        </div>
+        <footer class="foot mono">
+          made with 3AM energy for <svg class="i accent"><use href="#i-maple"/></svg>Nedu · 07.12.2026 · no sodas were received in the making of this website
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-dot"></span></div>
+
+  <script type="module" src="main.js"></script>
+  <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+</body>
+</html>
