@@ -135,6 +135,10 @@ function initPost() {
         vec4 g = texture2D(tDiffuse, uv);
         float b = texture2D(tDiffuse, uv - dir).b;
         vec3 col = vec3(r, g.g, b);
+        // the half-float target can hold NaN/Inf or >1 values (additive flame + halo, hot cake lighting);
+        // left alone, pow() turns those into undefined pixels that some GPUs show as a white flash
+        if (any(isnan(col)) || any(isinf(col))) col = vec3(0.0);
+        col = clamp(col, 0.0, 1.0);
         col = pow(col, vec3(0.98, 1.0, 1.05));            // warm grade
         col += vec3(1.0, 0.55, 0.25) * uFlash * 0.06;     // beat flash
         gl_FragColor = vec4(col, 1.0);
@@ -323,6 +327,12 @@ function initScene() {
       });
     });
   });
+
+  // compile every shader now (cake + its lights included) so the finale doesn't
+  // stall on its first frame compiling them mid-scroll
+  cakeRoot.visible = true;
+  renderer.compile(scene, camera);
+  cakeRoot.visible = false;
 
   window.addEventListener('pointermove', (e) => {
     mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
